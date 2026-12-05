@@ -10,16 +10,19 @@ $TargetDir = Join-Path $env:USERPROFILE ".gemini\config"
 $ScriptDir = $PSScriptRoot
 
 Write-Host "[1/4] Ensuring target directory exists at $TargetDir..." -ForegroundColor Yellow
-@("skills", "plugins", "rules") | ForEach-Object {
+@("skills", "rules") | ForEach-Object {
     $dir = Join-Path $TargetDir $_
     if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
 }
 
-Write-Host "[2/4] Copying skills, plugins, and rules..." -ForegroundColor Yellow
+Write-Host "[2/4] Copying skills and rules..." -ForegroundColor Yellow
 Copy-Item -Path (Join-Path $ScriptDir "skills\*") -Destination (Join-Path $TargetDir "skills") -Recurse -Force
 Write-Host "      - Skills copied." -ForegroundColor Green
-Copy-Item -Path (Join-Path $ScriptDir "plugins\*") -Destination (Join-Path $TargetDir "plugins") -Recurse -Force
-Write-Host "      - Plugins copied." -ForegroundColor Green
+if (Test-Path (Join-Path $ScriptDir "plugins")) {
+    New-Item -ItemType Directory -Force -Path (Join-Path $TargetDir "plugins") | Out-Null
+    Copy-Item -Path (Join-Path $ScriptDir "plugins\*") -Destination (Join-Path $TargetDir "plugins") -Recurse -Force
+    Write-Host "      - Plugins copied." -ForegroundColor Green
+}
 Copy-Item -Path (Join-Path $ScriptDir "rules\*") -Destination (Join-Path $TargetDir "rules") -Recurse -Force
 Write-Host "      - Rules copied." -ForegroundColor Green
 

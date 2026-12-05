@@ -13,15 +13,17 @@ echo [1/4] Ensuring target directory exists at:
 echo       %TARGET_DIR%
 if not exist "%TARGET_DIR%" mkdir "%TARGET_DIR%"
 if not exist "%TARGET_DIR%\skills" mkdir "%TARGET_DIR%\skills"
-if not exist "%TARGET_DIR%\plugins" mkdir "%TARGET_DIR%\plugins"
 if not exist "%TARGET_DIR%\rules" mkdir "%TARGET_DIR%\rules"
 
 echo.
-echo [2/4] Copying skills, plugins, and rules...
+echo [2/4] Copying skills and rules...
 xcopy /E /I /Y /Q "%SCRIPT_DIR%skills" "%TARGET_DIR%\skills" >nul
 echo       - Skills copied.
-xcopy /E /I /Y /Q "%SCRIPT_DIR%plugins" "%TARGET_DIR%\plugins" >nul
-echo       - Plugins copied.
+if exist "%SCRIPT_DIR%plugins" (
+    if not exist "%TARGET_DIR%\plugins" mkdir "%TARGET_DIR%\plugins"
+    xcopy /E /I /Y /Q "%SCRIPT_DIR%plugins" "%TARGET_DIR%\plugins" >nul
+    echo       - Plugins copied.
+)
 xcopy /E /I /Y /Q "%SCRIPT_DIR%rules" "%TARGET_DIR%\rules" >nul
 echo       - Rules copied.
 

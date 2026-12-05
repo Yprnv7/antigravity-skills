@@ -5,7 +5,7 @@ description: "Creates distinctive, studio-grade frontend interfaces aligned with
 
 # Unified Frontend Design & Craft Workflow
 
-This skill combines greenfield frontend systems engineering with the `unslop` design methodology and the 20 hard exclusions defined in `AGENTS.md` (`/Users/py/.gemini/config/plugins/unslop/rules/AGENTS.md`). Both apply unconditionally on every UI task.
+This skill combines greenfield frontend systems engineering with the `unslop` design methodology and the 20 hard exclusions defined in `AGENTS.md` (`~/.gemini/config/plugins/unslop/rules/AGENTS.md`). Both apply unconditionally on every UI task.
 
 ## 1. Non-Negotiable Exclusions (`AGENTS.md`)
 Before sketching or coding, rule out all 20 anti-slop patterns:
